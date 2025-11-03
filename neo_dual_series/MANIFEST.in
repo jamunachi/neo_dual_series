@@ -1,2 +1,0 @@
-recursive-include neo_dual_series *.py *.json *.md
-include LICENSE
