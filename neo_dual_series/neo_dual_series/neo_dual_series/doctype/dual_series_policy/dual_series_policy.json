@@ -1,0 +1,160 @@
+{
+  "doctype": "DocType",
+  "name": "Dual Series Policy",
+  "module": "Neo Dual Series",
+  "custom": 1,
+  "is_submittable": 0,
+  "issingle": 0,
+  "autoname": "field:title",
+  "title_field": "title",
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "title",
+      "label": "Title",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Enabled",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "priority",
+      "label": "Priority (higher wins)",
+      "fieldtype": "Int",
+      "default": "10"
+    },
+    {
+      "fieldname": "target_doctype",
+      "label": "Target DocType",
+      "fieldtype": "Link",
+      "options": "DocType",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "cost_center",
+      "label": "Cost Center",
+      "fieldtype": "Link",
+      "options": "Cost Center"
+    },
+    {
+      "fieldname": "branch",
+      "label": "Branch",
+      "fieldtype": "Link",
+      "options": "Branch"
+    },
+    {
+      "fieldname": "project",
+      "label": "Project",
+      "fieldtype": "Link",
+      "options": "Project"
+    },
+    {
+      "fieldname": "warehouse",
+      "label": "Warehouse",
+      "fieldtype": "Link",
+      "options": "Warehouse"
+    },
+    {
+      "fieldname": "conditions_section",
+      "label": "Extra Conditions",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "conditions_help",
+      "label": "(Optional) Python-safe expression using doc fields, returns True/False",
+      "fieldtype": "HTML"
+    },
+    {
+      "fieldname": "match_expression",
+      "label": "Match Expression",
+      "fieldtype": "Small Text",
+      "description": "Example: doc.get('customer_group') in ['VIP','Gold'] and doc.get('is_return')==0"
+    },
+    {
+      "fieldname": "series_section",
+      "label": "Series Templates",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "draft_series",
+      "label": "Draft Series Template",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "description": "Supports ERPNext tokens like .YYYY. .MM. and {variables}: e.g. DRF-.{company_abbr}.-.YYYY.-.####"
+    },
+    {
+      "fieldname": "final_series",
+      "label": "Final Series Template",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "description": "E.g. SINV-.{company_abbr}.-.FY.-.#####"
+    },
+    {
+      "fieldname": "rename_on_submit",
+      "label": "Rename On Submit",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "mapping_section",
+      "label": "Field Mapping",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "draft_no_field",
+      "label": "Draft No \u2192 Fieldname",
+      "fieldtype": "Data",
+      "description": "Optional Data field to also keep the draft number"
+    },
+    {
+      "fieldname": "final_no_field",
+      "label": "Final No \u2192 Fieldname",
+      "fieldtype": "Data",
+      "description": "Optional Data field to store final number"
+    },
+    {
+      "fieldname": "vars_section",
+      "label": "Context Variables",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "company_abbr_field",
+      "label": "Company Abbreviation Source",
+      "fieldtype": "Data",
+      "default": "abbr",
+      "description": "Used in {company_abbr}. Reads Company.abbr by default"
+    },
+    {
+      "fieldname": "fiscal_year_code",
+      "label": "Fiscal Year Code (FY)",
+      "fieldtype": "Data",
+      "default": "FY",
+      "description": "Used in .FY. token mapping if you need custom behavior"
+    },
+    {
+      "fieldname": "ui_section",
+      "label": "Admin Tools",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "preview_for_name",
+      "label": "Preview With (Doc Name)",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "preview_button",
+      "label": "Preview Next Numbers",
+      "fieldtype": "Button"
+    }
+  ]
+}

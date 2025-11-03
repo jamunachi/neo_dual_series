@@ -1,0 +1,22 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.env
+.venv
+env/
+venv/
+
+# Node (future)
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Bench artifacts (if you test in a bench)
+assets/
+sites/
